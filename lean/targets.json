@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-022535-6A9E-SphericalBenentiFirstIntegralsInAmbientCoordinates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find formulas in ambient Cartesian position and momentum for all $N$ spherical Stäckel integrals $\\widetilde I_0,\\ldots,\\widetilde I_{N-1}$. They are the coefficients of the polynomial $\\mathcal I(t)=\\sum_{j=0}^{N-1}\\widetilde I_jt^{N-1-j}$ determined by\n$$\n\\mathcal I(q_i)=\\tfrac12 F(q_i)p_i^2+\\widetilde U(q_i),\\qquad 1\\le i\\le N.\n$$\nThe formulas should hold for every allowed set of parameters and every point and momentum in the stated domain.\n\nFor a polynomial $A$, let $\\operatorname{rem}_{P_X}A$ denote its remainder on division by $P_X$. Form the matrix $M$ and column $b$ with\n$$\nM_{rs}=[t^r]\\operatorname{rem}_{P_X}(Dt^s),\\qquad\nb_r=[t^r]\\operatorname{rem}_{P_X}B,\\qquad 0\\le r,s<N.\n$$\nWrite $M[k\\leftarrow b]$ for $M$ with column $k$ replaced by $b$. Prove that $\\det M\\ne 0$ and that an ambient formula is\n$$\n\\begin{aligned}\nK_{X,Y}(t)\n &=\\tfrac12\\sum_{0\\le\\alpha<\\beta\\le N}\n    (X_\\alpha Y_\\beta-X_\\beta Y_\\alpha)^2\n    \\prod_{\\substack{0\\le\\gamma\\le N\\\\\\gamma\\ne\\alpha,\\,\\gamma\\ne\\beta}}(t-a_\\gamma),\\\\\n\\widetilde I_j\n &=[t^{N-1-j}]K_{X,Y}+\\frac{\\det M[N-1-j\\leftarrow b]}{\\det M},\n \\qquad 0\\le j<N.\n\\end{aligned}\n$$\nThe formula on the right uses only the ambient data and the fixed parameters. Its kinetic contribution to $\\widetilde I_0$ is $\\tfrac12\\|Y\\|^2$.",
+          "title": "First integrals of spherical BKM reductions in ambient coordinates",
+          "value": "The ambient formulas evaluate every spherical Benenti first integral from Cartesian position and momentum without computing the separation coordinates."
+        },
+        "zh": {
+          "statement": "用环境笛卡尔位置和动量写出全部 $N$ 个球面 Stäckel 第一积分 $\\widetilde I_0,\\ldots,\\widetilde I_{N-1}$。它们是多项式 $\\mathcal I(t)=\\sum_{j=0}^{N-1}\\widetilde I_jt^{N-1-j}$ 的系数，该多项式由下列内插条件确定\n$$\n\\mathcal I(q_i)=\\tfrac12 F(q_i)p_i^2+\\widetilde U(q_i),\\qquad 1\\le i\\le N.\n$$\n公式须对上述定义域内的所有参数、位置和动量成立。\n\n对多项式 $A$，记 $\\operatorname{rem}_{P_X}A$ 为 $A$ 除以 $P_X$ 的余式。定义矩阵 $M$ 与列向量 $b$ 满足\n$$\nM_{rs}=[t^r]\\operatorname{rem}_{P_X}(Dt^s),\\qquad\nb_r=[t^r]\\operatorname{rem}_{P_X}B,\\qquad 0\\le r,s<N.\n$$\n记 $M[k\\leftarrow b]$ 为把 $M$ 的第 $k$ 列替换成 $b$ 所得的矩阵。证明 $\\det M\\ne 0$，并验证如下环境坐标公式\n$$\n\\begin{aligned}\nK_{X,Y}(t)\n &=\\tfrac12\\sum_{0\\le\\alpha<\\beta\\le N}\n    (X_\\alpha Y_\\beta-X_\\beta Y_\\alpha)^2\n    \\prod_{\\substack{0\\le\\gamma\\le N\\\\\\gamma\\ne\\alpha,\\,\\gamma\\ne\\beta}}(t-a_\\gamma),\\\\\n\\widetilde I_j\n &=[t^{N-1-j}]K_{X,Y}+\\frac{\\det M[N-1-j\\leftarrow b]}{\\det M},\n \\qquad 0\\le j<N.\n\\end{aligned}\n$$\n右端仅用环境坐标和固定参数。在 $\\widetilde I_0$ 中，动能项为 $\\tfrac12\\|Y\\|^2$。",
+          "title": "球面 BKM 约化第一积分的环境坐标公式",
+          "value": "环境坐标公式允许直接由笛卡尔位置与动量求出球面 Benenti 系统的每个第一积分，无需求解分离坐标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Five, subsection Two, pages thirty-seven and thirty-eight. The second sentence of Problem Thirty-Two, with the two preceding displayed equations and the coordinate identity that follows.",
+        "path": "README.md",
+        "prior_credit": "The paper credits Konyaev and Matveev for the transformation of the separated system and cites Dullin and coauthors for the sphero-ellipsoidal coordinate identity. For the KdV instance, it credits Moser and Veselov for the identification with the Neumann system and attributes its ambient integrals to Uhlenbeck through Moser.",
+        "revision": "3cac6175675be466bba0e16580bba7b60b9dca66",
+        "sha256": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5"
+      },
+      "state": "preparing",
+      "target_digest": "1d1509c2dda6931556d439d32bd50d8789adcbcf013762b2ddb6e609070ecb3e"
+    }
+  }
 }
