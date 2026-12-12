@@ -24,6 +24,30 @@
           "value": "环境坐标公式允许直接由笛卡尔位置与动量求出球面 Benenti 系统的每个第一积分，无需求解分离坐标。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict interlacing excludes equality with a root of the kinetic factor or collision between separation nodes. The potential is evaluated at nodes where the original denominator is nonzero. The case of one gap retains its single integral with empty products equal to one.",
+        "correspondence": {
+          "conclusion": "The target asserts the determinant is nonzero, identifies the leading kinetic coefficient with half the squared momentum norm, and gives the ambient kinetic plus determinant formula for every separated integral coefficient.",
+          "correspondence": "The target checks the proposed ambient formulas against the unique separated interpolation polynomial. Its ambient coefficient expression uses Cartesian position, tangent momentum and the chosen parameters. Neither the remainder matrix nor the angular-momentum polynomial needs the separation roots as inputs.",
+          "definitions": "Equation Thirty-Two determines the separated integrals by interpolation at the ordered separation coordinates. Lemma Five dot One and Equation Thirty-Three determine the transformed potential for the two chosen level polynomials. The coordinate formula after the question links the interpolation nodes to Cartesian position.",
+          "hypotheses": "The target quantifies over positive gap and component counts, the prescribed real polynomials and levels, strictly ordered roots of the spherical kinetic factor, and every unit position with tangent momentum on the strict interlacing chart where the denominator is defined.",
+          "reviewer": "site-review-ooHC2IP9kQBZzGtoioDJbhQ0jSTmGzE2ZaIKDNeVqs8",
+          "scope": "The separately stated second request in Problem Thirty-Two covers the whole family of integrals on the regular chart. The first request, recorded under the separate 992D problem identifier, concerns the scalar potential. The classical Neumann formulas cited by the paper cover the Korteweg–de Vries instance.",
+          "source_statement": "The second sentence of Problem Thirty-Two on printed page thirty-eight asks for the expressions for the integrals in ambient coordinates, using the spherical Stäckel system described immediately before it."
+        },
+        "dependencies": "The fixed paper provides the separated integrals, transformation and coordinate identity. The audit uses uniqueness of interpolation, elementary polynomial division and determinant conventions to check the proposed formulas against those definitions.",
+        "domains": "All coefficients and phase data are real. The indices for Cartesian components run from zero through the gap count, and those for coefficients run from zero through one less than the gap count. Lean reindexes the separated coordinates starting at zero.",
+        "evidence": {
+          "audit_sha256": "ab28dc0698bab53423b68f4cd2db6956296bcbd83b99bae48c4e01edfcacb8fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ba371577d87441d90097810608e63c44e0a6a5faacc4056c47c55100d109afb"
+        },
+        "nonvacuity": "For one gap and one component, take ordered roots zero and two, separation coordinate one, and both Cartesian position components equal to the reciprocal of the square root of two. A constant unit denominator, the monic cubic with vanishing quadratic coefficient, zero levels and any tangent momentum meet the assumptions.",
+        "preparer": "site-publication-3cac6175675be466bba0e16580bba7b60b9dca66",
+        "reviewer": "site-review-ooHC2IP9kQBZzGtoioDJbhQ0jSTmGzE2ZaIKDNeVqs8",
+        "source_sha256": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5",
+        "target_digest": "1d1509c2dda6931556d439d32bd50d8789adcbcf013762b2ddb6e609070ecb3e"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "3cac6175675be466bba0e16580bba7b60b9dca66",
         "sha256": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d1509c2dda6931556d439d32bd50d8789adcbcf013762b2ddb6e609070ecb3e"
     }
   }

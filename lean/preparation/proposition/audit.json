@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive counts permit constant nonzero denominator polynomials. The type Four restriction then has content for the numerator and permits these constants.",
+      "clause": "bkm-parameters",
+      "conclusion": "These parameter hypotheses feed the same subsequent ambient formula for each permitted BKM case.",
+      "definitions": "The monic numerator and nonzero denominator define the original separated potential as their quotient. The Boolean marks the type Four condition.",
+      "dependencies": "Pages ten, eleven and thirty-seven of the paper provide the degree data and the separated system with unit kinetic factor.",
+      "hypotheses": "The numerator degree is twice the gap count plus the component count. The denominator degree is bounded by the component count, with the two additional coefficient conditions in type Four.",
+      "nonvacuity": "With one gap and one component, a monic cubic with zero quadratic coefficient and a constant unit denominator satisfy the type Four data.",
+      "quantifiers": "All positive gap and component counts and every allowed real polynomial choice are covered universally.",
+      "scope_and_credit": "The parameter family comes from the original survey authors and applies to their general question about the spherical system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is evaluated where its denominator is nonzero. Zero level polynomials are allowed even when there is only one gap.",
+      "clause": "spherical-potential",
+      "conclusion": "With the original kinetic factor equal to one, the source equation gives the new level plus the quotient of the difference between the old potential and the old level by the new kinetic factor.",
+      "definitions": "Lean names the spherical kinetic polynomial kineticFactor, its product with the original denominator denominator, and the combined potential numerator numerator.",
+      "dependencies": "Lemma Five dot One and Equation Thirty-Three on page thirty-eight provide the transformation and distinguish prescribed levels from the integral functions.",
+      "hypotheses": "The preceding hypotheses bound both level degrees and disallow zeros of the original denominator at the separation nodes. Strict interlacing excludes the kinetic roots.",
+      "nonvacuity": "With one gap, roots zero and two, unit original denominator and zero levels, the new denominator takes the value four at the node one.",
+      "quantifiers": "The formula is for every ordered choice of the kinetic roots and both freely chosen real level polynomials of degree below the gap count.",
+      "scope_and_credit": "Konyaev and Matveev are credited for the transformation. The chosen levels are parameters of the resulting system, so the evaluated phase points can vary across its domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate component equal to zero would make the corresponding kinetic root a root of the coordinate polynomial, which strict interlacing excludes.",
+      "clause": "phase-and-coordinate-polynomial",
+      "conclusion": "The coordinate relation gives a monic polynomial of the required degree with exactly the given nodes, while its coefficients can be read directly from the position.",
+      "definitions": "The coordinate polynomial is the weighted sum of products with one factor omitted. Its weights are the squares of the Cartesian position coordinates.",
+      "dependencies": "Page thirty-eight gives the rational coordinate identity. Clearing its common denominator gives the exact polynomial equation used by Lean.",
+      "hypotheses": "The hypotheses impose strict ordering, unit norm, tangency, strict interlacing, nonzero original denominator at the nodes and exact equality of the two coordinate polynomials.",
+      "nonvacuity": "At one gap, the midpoint position in the two positive Cartesian coordinates gives the sole separation node one for kinetic roots zero and two.",
+      "quantifiers": "All ordered roots, unit Cartesian positions, tangent momenta and strictly interlacing separation tuples satisfying the coordinate relation are quantified.",
+      "scope_and_credit": "The source cites Dullin and coauthors for the sphero-ellipsoidal coordinate identity. The frozen target uses its real regular chart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choice of a fixed sign chart makes the local derivative well defined. The formula is valid for the zero tangent vector as well.",
+      "clause": "canonical-momentum",
+      "conclusion": "Differentiating the coordinate residue expression for each squared position coordinate gives half its signed position component divided by the node minus that component root, as in Lean after contraction.",
+      "definitions": "The sphere metric identifies the covector with its tangent vector. The cotangent change of coordinates pairs that vector with the position derivative.",
+      "dependencies": "This definition comes from the displayed residue formula on page thirty-eight and the canonical cotangent coordinate change.",
+      "hypotheses": "The chart has fixed signs of the nonvanishing Cartesian components. Interlacing makes every difference between a separation node and a kinetic root nonzero.",
+      "nonvacuity": "At one gap and the midpoint position, a tangent vector with opposite nonzero Cartesian components gives nonzero separated momentum.",
+      "quantifiers": "The momentum formula is used at every separation index for each allowed point and tangent momentum.",
+      "scope_and_credit": "The residue identity is credited to the cited coordinate literature. The target explicitly supplies its associated momentum expression for the regular chart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a single node the Lagrange basis polynomial is the constant one, and an empty product introduces no extra denominator condition.",
+      "clause": "separated-interpolation",
+      "conclusion": "The interpolation polynomial has degree below the number of nodes and recovers the descending-order coefficients of the spherical Stäckel integrals.",
+      "definitions": "Lean uses the Lagrange interpolation polynomial whose value at a node is half the new kinetic factor times squared canonical momentum plus the new separated potential.",
+      "dependencies": "The Stäckel system in Equation Thirty-Two gives the node values and coefficient order, and Equation Thirty-Three supplies the new potential.",
+      "hypotheses": "Strict ordering and interlacing make the nodes pairwise distinct. The denominator of the potential is defined at every node.",
+      "nonvacuity": "The one-gap example yields one well-defined interpolation value for every tangent momentum, including nonzero tangent momenta.",
+      "quantifiers": "The node equation is imposed at every separation index and applies to each permitted combination of parameters, position and momentum.",
+      "scope_and_credit": "This is the specification of the integrals requested in the second sentence of Problem Thirty-Two, on the regular spherical chart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix is one by one for a single gap. The relevant column index is always in range even at the highest and lowest allowed powers.",
+      "clause": "remainder-matrix",
+      "conclusion": "The Lean quotient of determinants replaces the column belonging to the coefficient power, matching Cramer’s rule for the potential interpolation coefficients.",
+      "definitions": "The matrix columns are coefficients of remainders of the denominator times each monomial. The right-hand column comes from the remainder of the potential numerator.",
+      "dependencies": "Evaluation at the distinct nodes identifies the remainder space with one real value per node. The potential numerator and denominator are precisely those of the transformed system.",
+      "hypotheses": "The coordinate polynomial is monic of degree equal to the gap count, so polynomial division gives a unique remainder in the specified range.",
+      "nonvacuity": "For the one-gap example, the sole entry is the transformed denominator evaluated at the node, which is four.",
+      "quantifiers": "Every row and column lies in the range of powers below the gap count, and each requested coefficient uses a column in that range.",
+      "scope_and_credit": "The matrix is a proposed ambient realization of the potential part. The source gives the separated potential and the coordinate identity that define this part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one gap the sole pair has an empty product. A zero value of an individual angular-momentum component is permitted.",
+      "clause": "kinetic-polynomial",
+      "conclusion": "At the separation nodes, this proposed ambient polynomial represents the kinetic term of the Stäckel equations. The omitted factors give the required degree bound.",
+      "definitions": "The summand is half the square of the antisymmetric position-momentum pair multiplied by all kinetic root factors except the two indexed by that pair.",
+      "dependencies": "The ordered pair convention gives the factor of one half, and the sign and normalization agree with the source kinetic factor of negative four and the frozen momentum formula.",
+      "hypotheses": "The phase data obey unit norm, tangency and the coordinate identity, and the nodes lie strictly away from each pole.",
+      "nonvacuity": "The one-gap midpoint position with nonzero opposite tangent components produces a nonzero angular-momentum square.",
+      "quantifiers": "Each unordered pair of distinct Cartesian indices contributes once for all allowed phase points and every positive number of gaps.",
+      "scope_and_credit": "This angular-momentum polynomial is the frozen candidate for the general question. The source cites classical ambient integrals for the Neumann special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated nodes or nodes at denominator zeros fall outside the domain. The one-node case uses the single nonzero diagonal value.",
+      "clause": "invertibility",
+      "conclusion": "The target explicitly demands invertibility by asserting a nonzero determinant before the coefficient equalities.",
+      "definitions": "The determinant is taken of the coefficient matrix of multiplication by the transformed denominator in the polynomial remainder space.",
+      "dependencies": "Evaluation at the distinct roots turns the matrix into the diagonal operator of multiplication by the denominator values.",
+      "hypotheses": "The separation nodes are pairwise distinct and the transformed denominator is nonzero at all of them.",
+      "nonvacuity": "The one-gap example gives determinant four and meets all constraints on the underlying system.",
+      "quantifiers": "The determinant claim applies to every parameter and phase tuple satisfying the preceding assumptions.",
+      "scope_and_credit": "This is the well-definedness obligation for the candidate ambient formula given in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one gap the index and exponent are both zero. At any gap count the last integral corresponds to exponent zero.",
+      "clause": "all-integral-coefficients",
+      "conclusion": "Each separated integral equals the sum of the stated ambient kinetic coefficient and the ambient potential coefficient, with no dependence on separation roots on the ambient side.",
+      "definitions": "An integral is the coefficient of the gap count minus one minus its index. The kinetic coefficient and the replaced determinant use that same power.",
+      "dependencies": "The Stäckel equations identify the integrals by coefficient order. The remainder system supplies the potential coefficient and the angular-momentum polynomial supplies the kinetic coefficient.",
+      "hypotheses": "The scalar quotient is well defined by the determinant claim. All terms are evaluated under the same regular-chart hypotheses.",
+      "nonvacuity": "The one-gap example contains a genuine Hamiltonian coefficient, and larger distinct-node systems have one coefficient for each separation node.",
+      "quantifiers": "Every integral index appears, from the leading Hamiltonian coefficient through the constant coefficient.",
+      "scope_and_credit": "This matches the second original request. Setting tangent momentum to zero and taking the leading coefficient recovers the potential studied in the separately registered first request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value is zero at zero momentum. In the lowest dimension the expression reduces to the square of the one angular-momentum component divided by two.",
+      "clause": "leading-kinetic-energy",
+      "conclusion": "Lean equates the leading coefficient with half the sum of the squared components of the tangent momentum, the standard sphere kinetic energy.",
+      "definitions": "The coefficient of the highest allowed power is half the sum of the squared angular-momentum components. The real vector norm is the sum of squared Cartesian momentum components before taking its square root.",
+      "dependencies": "Page thirty-eight describes the kinetic energy of the leading integral as that of the standard sphere. The polynomial normalization realizes that assertion.",
+      "hypotheses": "The position has unit squared norm and is orthogonal to the momentum, precisely the assumptions needed for the squared-minors identity.",
+      "nonvacuity": "The one-gap midpoint position with nonzero tangent vector has positive kinetic energy and satisfies the same norm identity.",
+      "quantifiers": "The leading kinetic assertion holds for every unit position and tangent momentum in the stated chart.",
+      "scope_and_credit": "This obligation checks the leading integral in the general family posed by the three original authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ba371577d87441d90097810608e63c44e0a6a5faacc4056c47c55100d109afb",
+  "repository": "lean4human/L4H-20261212-022535-6A9E-SphericalBenentiFirstIntegralsInAmbientCoordinates",
+  "reviewer_operation": "site-review-ooHC2IP9kQBZzGtoioDJbhQ0jSTmGzE2ZaIKDNeVqs8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Thirty-Two on page thirty-eight expressly asks for the ambient expressions for the integrals. The frozen target covers every coefficient specified by Equation Thirty-Two for the real spherical system obtained from the two levels in Equation Thirty-Three. The manuscript supplies the coordinate and momentum expressions, the determinant construction, and the angular-momentum polynomial. Lean asks for determinant nonvanishing, the leading kinetic normalization and equality of all coefficients to the specified ambient expressions, throughout the stated regular domain. The scalar potential requested in the first sentence has its own published entry and is recovered by evaluating the leading coefficient at zero momentum. The Neumann citation accounts for the Korteweg–de Vries case.",
+  "source_digest": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5",
+  "target_id": "proposition"
+}

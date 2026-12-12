@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,n\\ge 1$ be integers. In the $N$-gap Benenti reduction of an $n$-component BKM system, let $c,m\\in\\mathbb R[t]$, where $c$ is monic of degree $2N+n$ and $m\\ne 0$ has degree at most $n$. For type IV use $\\deg m<n$ and $[t^{2N+n-1}]c=0$. The original Stäckel system in equation (32) has kinetic factor $1$ and separated potential $c(t)/m(t)$.",
+      "id": "bkm-parameters",
+      "lean_fragment": "∀ (N n : ℕ), 0 < N → 0 < n →\n    ∀ (isTypeIV : Bool) (c m oldLevel newLevel : Polynomial ℝ),\n      c.Monic → c.natDegree = 2 * N + n → m ≠ 0 → m.natDegree ≤ n →\n      (isTypeIV = true → m.natDegree < n ∧ c.coeff (2 * N + n - 1) = 0) →\n      oldLevel.natDegree < N → newLevel.natDegree < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose real $a_0<\\cdots<a_N$ and set $F(t)=-4\\prod_{\\alpha=0}^N(t-a_\\alpha)$. Let $H(t)=\\sum_{j=0}^{N-1} h_jt^{N-1-j}$ and $\\widetilde H(t)=\\sum_{j=0}^{N-1}\\widetilde h_jt^{N-1-j}$ be the fixed level polynomials in equation (33), with real level parameters. Set $D=mF$ and $B=c-mH+D\\widetilde H$. Equation (33) gives the new separated potential $\\widetilde U(t)=B(t)/D(t)$ on its domain. The level parameters determine this potential. The integrals below are functions on the domain of the resulting spherical system.",
+      "id": "spherical-potential",
+      "lean_fragment": "let kineticFactor : Polynomial ℝ := Polynomial.C (-4) * Finset.prod Finset.univ factor\n      let denominator := m * kineticFactor\n      let numerator := c - m * oldLevel + denominator * newLevel",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X=(X_0,\\ldots,X_N)\\in S^N$ and let $Y\\in\\mathbb R^{N+1}$ satisfy $X\\cdot Y=0$. Identify $Y$ with the cotangent momentum using the standard sphere metric. Work where the sphero-ellipsoidal coordinates satisfy $a_{i-1}<q_i<a_i$ and $m(q_i)\\ne 0$ for all $1\\le i\\le N$. The paper's coordinate identity gives\n$$\nP_X(t)=\\sum_{\\alpha=0}^N X_\\alpha^2\\prod_{\\substack{0\\le\\beta\\le N\\\\\\beta\\ne\\alpha}}(t-a_\\beta)\n      =\\prod_{i=1}^N(t-q_i).\n$$",
+      "id": "phase-and-coordinate-polynomial",
+      "lean_fragment": "∀ (a x y : Fin (N + 1) → ℝ) (q : Fin N → ℝ),\n      StrictMono a →\n      (∀ i : Fin N, a i.castSucc < q i ∧ q i < a i.succ) →\n      Finset.sum Finset.univ (fun α => x α ^ 2) = 1 →\n      Finset.sum Finset.univ (fun α => x α * y α) = 0 →\n      (∀ i, m.eval (q i) ≠ 0) →\n      let factor := fun α : Fin (N + 1) => Polynomial.X - Polynomial.C (a α)\n      let coordinatePolynomial : Polynomial ℝ :=\n        Finset.sum Finset.univ fun α =>\n          Polynomial.C (x α ^ 2) * Finset.prod (Finset.univ.erase α) factor\n      coordinatePolynomial =\n        Finset.prod Finset.univ (fun i => Polynomial.X - Polynomial.C (q i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a coordinate chart with fixed signs of the $X_\\alpha$, the canonical momentum is\n$$\np_i=\\sum_{\\alpha=0}^N Y_\\alpha\\frac{\\partial X_\\alpha}{\\partial q_i}\n   =\\frac12\\sum_{\\alpha=0}^N\\frac{X_\\alpha Y_\\alpha}{q_i-a_\\alpha}.\n$$",
+      "id": "canonical-momentum",
+      "lean_fragment": "let separatedMomentum : Fin N → ℝ := fun i =>\n        (Finset.sum Finset.univ (fun α => x α * y α / (q i - a α))) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find formulas in ambient Cartesian position and momentum for all $N$ spherical Stäckel integrals $\\widetilde I_0,\\ldots,\\widetilde I_{N-1}$. They are the coefficients of the polynomial $\\mathcal I(t)=\\sum_{j=0}^{N-1}\\widetilde I_jt^{N-1-j}$ determined by\n$$\n\\mathcal I(q_i)=\\tfrac12 F(q_i)p_i^2+\\widetilde U(q_i),\\qquad 1\\le i\\le N.\n$$\nThe formulas should hold for every allowed set of parameters and every point and momentum in the stated domain.",
+      "id": "separated-interpolation",
+      "lean_fragment": "let integralPolynomial : Polynomial ℝ :=\n        Finset.sum Finset.univ fun i =>\n          let others := Finset.univ.erase i\n          let value :=\n            kineticFactor.eval (q i) * (separatedMomentum i) ^ 2 / 2 +\n              numerator.eval (q i) / denominator.eval (q i)\n          Polynomial.C (value / Finset.prod others (fun j => q i - q j)) *\n            Finset.prod others (fun j => Polynomial.X - Polynomial.C (q j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a polynomial $A$, let $\\operatorname{rem}_{P_X}A$ denote its remainder on division by $P_X$. Form the matrix $M$ and column $b$ with\n$$\nM_{rs}=[t^r]\\operatorname{rem}_{P_X}(Dt^s),\\qquad\nb_r=[t^r]\\operatorname{rem}_{P_X}B,\\qquad 0\\le r,s<N.\n$$\nWrite $M[k\\leftarrow b]$ for $M$ with column $k$ replaced by $b$. Prove that $\\det M\\ne 0$ and that an ambient formula is",
+      "id": "remainder-matrix",
+      "lean_fragment": "let coefficientMatrix : Matrix (Fin N) (Fin N) ℝ :=\n        fun r s =>\n          (Polynomial.modByMonic (denominator * Polynomial.X ^ s.val) coordinatePolynomial).coeff r.val\n      let rhs : Fin N → ℝ := fun r =>\n        (Polynomial.modByMonic numerator coordinatePolynomial).coeff r.val\n      let ambientPotentialCoefficient := fun k : ℕ =>\n        let replaced : Matrix (Fin N) (Fin N) ℝ :=\n          fun r s => if s.val = k then rhs r else coefficientMatrix r s\n        replaced.det / coefficientMatrix.det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\begin{aligned}\nK_{X,Y}(t)\n &=\\tfrac12\\sum_{0\\le\\alpha<\\beta\\le N}\n    (X_\\alpha Y_\\beta-X_\\beta Y_\\alpha)^2\n    \\prod_{\\substack{0\\le\\gamma\\le N\\\\\\gamma\\ne\\alpha,\\,\\gamma\\ne\\beta}}(t-a_\\gamma),\\\\",
+      "id": "kinetic-polynomial",
+      "lean_fragment": "let ambientKineticPolynomial : Polynomial ℝ :=\n        Finset.sum Finset.univ fun α =>\n          Finset.sum (Finset.univ.filter (fun β : Fin (N + 1) => α < β)) fun β =>\n            Polynomial.C ((x α * y β - x β * y α) ^ 2 / 2) *\n              Finset.prod ((Finset.univ.erase α).erase β) factor",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M[k\\leftarrow b]$ for $M$ with column $k$ replaced by $b$. Prove that $\\det M\\ne 0$ and that an ambient formula is",
+      "id": "invertibility",
+      "lean_fragment": "coefficientMatrix.det ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widetilde I_j\n &=[t^{N-1-j}]K_{X,Y}+\\frac{\\det M[N-1-j\\leftarrow b]}{\\det M},\n \\qquad 0\\le j<N.\n\\end{aligned}\n$$",
+      "id": "all-integral-coefficients",
+      "lean_fragment": "∀ j : Fin N,\n          integralPolynomial.coeff (N - 1 - j.val) =\n            ambientKineticPolynomial.coeff (N - 1 - j.val) +\n              ambientPotentialCoefficient (N - 1 - j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formula on the right uses only the ambient data and the fixed parameters. Its kinetic contribution to $\\widetilde I_0$ is $\\tfrac12\\|Y\\|^2$.",
+      "id": "leading-kinetic-energy",
+      "lean_fragment": "ambientKineticPolynomial.coeff (N - 1) =\n          Finset.sum Finset.univ (fun α => y α ^ 2) / 2 ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3cac6175675be466bba0e16580bba7b60b9dca66",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses each first integral as a coefficient of a polynomial of degree below the number of gaps. Its kinetic part uses squared components of angular momentum, and its potential part uses determinants of a matrix obtained by polynomial division.",
+      "credit": "Bolsinov, Konyaev and Matveev ask for the ambient integrals in the second sentence of Problem Thirty-Two. Konyaev and Matveev supply the change of separated system, and Dullin and coauthors supply the coordinate identities cited by the source. The source credits Moser and Veselov for identifying the Korteweg–de Vries case with the Neumann system and credits Uhlenbeck through Moser for the classical ambient integrals.",
+      "motivation": "An ambient formula evaluates all spherical Benenti first integrals directly from Cartesian position and momentum. It avoids having to solve for the sphero-ellipsoidal coordinates at each evaluation.",
+      "statement": "Find formulas in ambient Cartesian position and momentum for all $N$ spherical Stäckel integrals $\\widetilde I_0,\\ldots,\\widetilde I_{N-1}$. They are the coefficients of the polynomial $\\mathcal I(t)=\\sum_{j=0}^{N-1}\\widetilde I_jt^{N-1-j}$ determined by\n$$\n\\mathcal I(q_i)=\\tfrac12 F(q_i)p_i^2+\\widetilde U(q_i),\\qquad 1\\le i\\le N.\n$$\nThe formulas should hold for every allowed set of parameters and every point and momentum in the stated domain.\n\nFor a polynomial $A$, let $\\operatorname{rem}_{P_X}A$ denote its remainder on division by $P_X$. Form the matrix $M$ and column $b$ with\n$$\nM_{rs}=[t^r]\\operatorname{rem}_{P_X}(Dt^s),\\qquad\nb_r=[t^r]\\operatorname{rem}_{P_X}B,\\qquad 0\\le r,s<N.\n$$\nWrite $M[k\\leftarrow b]$ for $M$ with column $k$ replaced by $b$. Prove that $\\det M\\ne 0$ and that an ambient formula is\n$$\n\\begin{aligned}\nK_{X,Y}(t)\n &=\\tfrac12\\sum_{0\\le\\alpha<\\beta\\le N}\n    (X_\\alpha Y_\\beta-X_\\beta Y_\\alpha)^2\n    \\prod_{\\substack{0\\le\\gamma\\le N\\\\\\gamma\\ne\\alpha,\\,\\gamma\\ne\\beta}}(t-a_\\gamma),\\\\\n\\widetilde I_j\n &=[t^{N-1-j}]K_{X,Y}+\\frac{\\det M[N-1-j\\leftarrow b]}{\\det M},\n \\qquad 0\\le j<N.\n\\end{aligned}\n$$\nThe formula on the right uses only the ambient data and the fixed parameters. Its kinetic contribution to $\\widetilde I_0$ is $\\tfrac12\\|Y\\|^2$.",
+      "title": "First integrals of spherical BKM reductions in ambient coordinates"
+    },
+    "zh": {
+      "contribution": "目标把每个第一积分写成次数低于能隙数的多项式的系数。动能部分使用角动量分量的平方，势能部分使用由多项式取余得到的矩阵的行列式。",
+      "credit": "Bolsinov、Konyaev 和 Matveev 在第三十二题第二句提出环境坐标下的积分公式问题。原文援引 Konyaev 和 Matveev 的分离系统变换，以及 Dullin 等人的球椭圆坐标恒等式。原文将 Korteweg–de Vries 特例与 Neumann 系统的对应归功于 Moser 和 Veselov，并经 Moser 将经典环境积分公式归功于 Uhlenbeck。",
+      "motivation": "环境公式可直接由笛卡尔位置与动量求值球面 Benenti 系统的全部第一积分，逐次求值时无需解出球椭圆坐标。",
+      "statement": "用环境笛卡尔位置和动量写出全部 $N$ 个球面 Stäckel 第一积分 $\\widetilde I_0,\\ldots,\\widetilde I_{N-1}$。它们是多项式 $\\mathcal I(t)=\\sum_{j=0}^{N-1}\\widetilde I_jt^{N-1-j}$ 的系数，该多项式由下列内插条件确定\n$$\n\\mathcal I(q_i)=\\tfrac12 F(q_i)p_i^2+\\widetilde U(q_i),\\qquad 1\\le i\\le N.\n$$\n公式须对上述定义域内的所有参数、位置和动量成立。\n\n对多项式 $A$，记 $\\operatorname{rem}_{P_X}A$ 为 $A$ 除以 $P_X$ 的余式。定义矩阵 $M$ 与列向量 $b$ 满足\n$$\nM_{rs}=[t^r]\\operatorname{rem}_{P_X}(Dt^s),\\qquad\nb_r=[t^r]\\operatorname{rem}_{P_X}B,\\qquad 0\\le r,s<N.\n$$\n记 $M[k\\leftarrow b]$ 为把 $M$ 的第 $k$ 列替换成 $b$ 所得的矩阵。证明 $\\det M\\ne 0$，并验证如下环境坐标公式\n$$\n\\begin{aligned}\nK_{X,Y}(t)\n &=\\tfrac12\\sum_{0\\le\\alpha<\\beta\\le N}\n    (X_\\alpha Y_\\beta-X_\\beta Y_\\alpha)^2\n    \\prod_{\\substack{0\\le\\gamma\\le N\\\\\\gamma\\ne\\alpha,\\,\\gamma\\ne\\beta}}(t-a_\\gamma),\\\\\n\\widetilde I_j\n &=[t^{N-1-j}]K_{X,Y}+\\frac{\\det M[N-1-j\\leftarrow b]}{\\det M},\n \\qquad 0\\le j<N.\n\\end{aligned}\n$$\n右端仅用环境坐标和固定参数。在 $\\widetilde I_0$ 中，动能项为 $\\tfrac12\\|Y\\|^2$。",
+      "title": "球面 BKM 约化第一积分的环境坐标公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-022535-6A9E-SphericalBenentiFirstIntegralsInAmbientCoordinates",
+  "review_scope": {
+    "boundary_cases": "Strict interlacing excludes equality with a root of the kinetic factor or collision between separation nodes. The potential is evaluated at nodes where the original denominator is nonzero. The case of one gap retains its single integral with empty products equal to one.",
+    "correspondence": {
+      "conclusion": "The target asserts the determinant is nonzero, identifies the leading kinetic coefficient with half the squared momentum norm, and gives the ambient kinetic plus determinant formula for every separated integral coefficient.",
+      "correspondence": "The target checks the proposed ambient formulas against the unique separated interpolation polynomial. Its ambient coefficient expression uses Cartesian position, tangent momentum and the chosen parameters. Neither the remainder matrix nor the angular-momentum polynomial needs the separation roots as inputs.",
+      "definitions": "Equation Thirty-Two determines the separated integrals by interpolation at the ordered separation coordinates. Lemma Five dot One and Equation Thirty-Three determine the transformed potential for the two chosen level polynomials. The coordinate formula after the question links the interpolation nodes to Cartesian position.",
+      "hypotheses": "The target quantifies over positive gap and component counts, the prescribed real polynomials and levels, strictly ordered roots of the spherical kinetic factor, and every unit position with tangent momentum on the strict interlacing chart where the denominator is defined.",
+      "reviewer": "site-review-ooHC2IP9kQBZzGtoioDJbhQ0jSTmGzE2ZaIKDNeVqs8",
+      "scope": "The separately stated second request in Problem Thirty-Two covers the whole family of integrals on the regular chart. The first request, recorded under the separate 992D problem identifier, concerns the scalar potential. The classical Neumann formulas cited by the paper cover the Korteweg–de Vries instance.",
+      "source_statement": "The second sentence of Problem Thirty-Two on printed page thirty-eight asks for the expressions for the integrals in ambient coordinates, using the spherical Stäckel system described immediately before it."
+    },
+    "dependencies": "The fixed paper provides the separated integrals, transformation and coordinate identity. The audit uses uniqueness of interpolation, elementary polynomial division and determinant conventions to check the proposed formulas against those definitions.",
+    "domains": "All coefficients and phase data are real. The indices for Cartesian components run from zero through the gap count, and those for coefficients run from zero through one less than the gap count. Lean reindexes the separated coordinates starting at zero.",
+    "nonvacuity": "For one gap and one component, take ordered roots zero and two, separation coordinate one, and both Cartesian position components equal to the reciprocal of the square root of two. A constant unit denominator, the monic cubic with vanishing quadratic coefficient, zero levels and any tangent momentum meet the assumptions.",
+    "preparer": "site-publication-3cac6175675be466bba0e16580bba7b60b9dca66",
+    "reviewer": "site-review-ooHC2IP9kQBZzGtoioDJbhQ0jSTmGzE2ZaIKDNeVqs8",
+    "source_sha256": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5",
+    "target_digest": "1d1509c2dda6931556d439d32bd50d8789adcbcf013762b2ddb6e609070ecb3e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Five, subsection Two, pages thirty-seven and thirty-eight. The second sentence of Problem Thirty-Two, with the two preceding displayed equations and the coordinate identity that follows.",
+    "path": "README.md",
+    "prior_credit": "The paper credits Konyaev and Matveev for the transformation of the separated system and cites Dullin and coauthors for the sphero-ellipsoidal coordinate identity. For the KdV instance, it credits Moser and Veselov for the identification with the Neumann system and attributes its ambient integrals to Uhlenbeck through Moser.",
+    "revision": "3cac6175675be466bba0e16580bba7b60b9dca66",
+    "sha256": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5"
+  },
+  "source_digest": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5",
+  "sources": {
+    "README.md": {
+      "sha256": "458725cfbc0b25613ee11a670a8b90a9ae218abaa271a35d6f22b01b6a9c28e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact\n    ∀ (N n : ℕ), 0 < N → 0 < n →\n    ∀ (isTypeIV : Bool) (c m oldLevel newLevel : Polynomial ℝ),\n      c.Monic → c.natDegree = 2 * N + n → m ≠ 0 → m.natDegree ≤ n →\n      (isTypeIV = true → m.natDegree < n ∧ c.coeff (2 * N + n - 1) = 0) →\n      oldLevel.natDegree < N → newLevel.natDegree < N →\n    ∀ (a x y : Fin (N + 1) → ℝ) (q : Fin N → ℝ),\n      StrictMono a →\n      (∀ i : Fin N, a i.castSucc < q i ∧ q i < a i.succ) →\n      Finset.sum Finset.univ (fun α => x α ^ 2) = 1 →\n      Finset.sum Finset.univ (fun α => x α * y α) = 0 →\n      (∀ i, m.eval (q i) ≠ 0) →\n      let factor := fun α : Fin (N + 1) => Polynomial.X - Polynomial.C (a α)\n      let coordinatePolynomial : Polynomial ℝ :=\n        Finset.sum Finset.univ fun α =>\n          Polynomial.C (x α ^ 2) * Finset.prod (Finset.univ.erase α) factor\n      coordinatePolynomial =\n        Finset.prod Finset.univ (fun i => Polynomial.X - Polynomial.C (q i)) →\n      let kineticFactor : Polynomial ℝ := Polynomial.C (-4) * Finset.prod Finset.univ factor\n      let denominator := m * kineticFactor\n      let numerator := c - m * oldLevel + denominator * newLevel\n      let coefficientMatrix : Matrix (Fin N) (Fin N) ℝ :=\n        fun r s =>\n          (Polynomial.modByMonic (denominator * Polynomial.X ^ s.val) coordinatePolynomial).coeff r.val\n      let rhs : Fin N → ℝ := fun r =>\n        (Polynomial.modByMonic numerator coordinatePolynomial).coeff r.val\n      let ambientPotentialCoefficient := fun k : ℕ =>\n        let replaced : Matrix (Fin N) (Fin N) ℝ :=\n          fun r s => if s.val = k then rhs r else coefficientMatrix r s\n        replaced.det / coefficientMatrix.det\n      let ambientKineticPolynomial : Polynomial ℝ :=\n        Finset.sum Finset.univ fun α =>\n          Finset.sum (Finset.univ.filter (fun β : Fin (N + 1) => α < β)) fun β =>\n            Polynomial.C ((x α * y β - x β * y α) ^ 2 / 2) *\n              Finset.prod ((Finset.univ.erase α).erase β) factor\n      let separatedMomentum : Fin N → ℝ := fun i =>\n        (Finset.sum Finset.univ (fun α => x α * y α / (q i - a α))) / 2\n      let integralPolynomial : Polynomial ℝ :=\n        Finset.sum Finset.univ fun i =>\n          let others := Finset.univ.erase i\n          let value :=\n            kineticFactor.eval (q i) * (separatedMomentum i) ^ 2 / 2 +\n              numerator.eval (q i) / denominator.eval (q i)\n          Polynomial.C (value / Finset.prod others (fun j => q i - q j)) *\n            Finset.prod others (fun j => Polynomial.X - Polynomial.C (q j))\n      coefficientMatrix.det ≠ 0 ∧\n        ambientKineticPolynomial.coeff (N - 1) =\n          Finset.sum Finset.univ (fun α => y α ^ 2) / 2 ∧\n        ∀ j : Fin N,\n          integralPolynomial.coeff (N - 1 - j.val) =\n            ambientKineticPolynomial.coeff (N - 1 - j.val) +\n              ambientPotentialCoefficient (N - 1 - j.val)\n)\n",
+    "state": "preparing",
+    "target_digest": "1d1509c2dda6931556d439d32bd50d8789adcbcf013762b2ddb6e609070ecb3e"
+  },
+  "target_id": "proposition"
+}
